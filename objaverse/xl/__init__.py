@@ -11,7 +11,7 @@ from objaverse.xl.thingiverse import ThingiverseDownloader
 
 downloaders = {
     "github": GitHubDownloader(),
-    "thingiverse": ThingiverseDownloader(),
+    #"thingiverse": ThingiverseDownloader(),    #RAQ : disabled because of frequent 403 errors
     "smithsonian": SmithsonianDownloader(),
     "sketchfab": SketchfabDownloader(),
 }

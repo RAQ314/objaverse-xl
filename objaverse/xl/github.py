@@ -276,6 +276,8 @@ class GitHubDownloader(ObjaverseSource):
                     target_directory,
                     f"https://github.com/{org}/{repo}/blob/{repo_commit_hash}",
                 )
+                #RAQ : convert from windows to unix style paths
+                github_url = github_url.replace("\\", "/")
                 file_hashes.append(dict(sha256=file_hash, fileIdentifier=github_url))
 
                 # handle the object under different conditions

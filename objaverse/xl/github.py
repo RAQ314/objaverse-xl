@@ -319,7 +319,10 @@ class GitHubDownloader(ObjaverseSource):
                 json.dump(file_hashes, f, indent=2)
 
             # remove the .git directory
-            shutil.rmtree(os.path.join(target_directory, ".git"))
+            try :
+                shutil.rmtree(os.path.join(target_directory, ".git"))
+            except Exception as e:
+                pass
 
             if save_repo_format is None:
                 # remove the paths, since it's not downloaded

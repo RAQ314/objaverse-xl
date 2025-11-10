@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(1, "/".join(os.path.realpath(__file__).split("/")[0:-2]))
+
 import os
 import shutil
 
@@ -551,3 +554,15 @@ def test_download_objects():
             processes=2,
         )
         assert isinstance(out, dict), f"{out=}"
+
+if __name__ == "__main__":
+    test_github_process_repo()
+    test_github_handle_new_object()
+    test_github_handle_found_object()
+    test_github_handle_modified_object()
+    test_github_handle_missing_object()
+    test_github_handle_missing_object_2()
+    test_github_download_cache()
+    test_annotations()
+    test_download_objects()
+    print("All tests passed!")
